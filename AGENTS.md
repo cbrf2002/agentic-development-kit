@@ -16,9 +16,9 @@ Read `context/README.md` and `context/current.md`, then only the topic needed fo
 
 ## Engineering
 
-Use the existing architecture, naming and mapping conventions. Reuse established contracts. Keep public changes compatible unless a breaking change is explicitly authorized. Separate data migrations from runtime assumptions and describe safe rollout/rollback order.
+Use the existing architecture, naming and mapping conventions. Reuse established contracts. Keep public changes compatible unless a breaking change is explicitly authorized. If a change includes data or schema migrations, separate them from runtime assumptions and describe safe rollout/rollback order.
 
-Use focused regression tests for behavior changes. Build and test through the project's agreed resource limits/wrapper. A reviewer or separate agent should check business-critical Domain/Application changes before they are declared complete. Do not represent a self-review as independent approval.
+Use focused regression tests for behavior changes. Build and test through the project's agreed resource limits/wrapper. A reviewer or separate agent should check business-critical or security-sensitive changes before they are declared complete. Do not represent a self-review as independent approval.
 
 ## Evidence and confidentiality
 

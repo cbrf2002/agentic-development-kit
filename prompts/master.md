@@ -20,11 +20,11 @@ Verify the requirements against the current code and recorded source of truth. I
 
 Form a short plan proportional to the task. Make routine reversible implementation choices within the authorized scope. Ask early for truly missing decisions and keep working on independent tasks while awaiting an answer. Never treat silence or elapsed time as approval. Do not expand repository scope, security-testing actions or deployment authority through inference.
 
-Implement the smallest coherent change using the repository's architecture, naming, dependencies and public contracts. Avoid speculative abstractions and unrelated cleanup. Preserve historical evidence, identifier stability and user data. For migrations, establish whether published IDs have been applied; do not rename them on an assumption. Document rollout order, data preservation and rollback limits.
+Implement the smallest coherent change using the repository's architecture, naming, dependencies and public contracts. Avoid speculative abstractions and unrelated cleanup. Preserve historical evidence, identifier stability and user data. If the task includes migrations, establish whether published IDs have been applied; do not rename them on an assumption. Document rollout order, data preservation and rollback limits.
 
-For meaningful behavior changes, establish a failing regression or concrete reproduction before fixing, then run focused checks after the change. Do not add tests that merely duplicate implementation or assert cosmetic details without value. Discover test filters where supported, record passed/failed/skipped counts and explain unexecuted checks. Do not claim CI, runtime, browser, SQL or deployed behavior from a build or source review alone.
+For meaningful behavior changes, establish a failing regression or concrete reproduction before fixing, then run focused checks after the change. Do not add tests that merely duplicate implementation or assert cosmetic details without value. Discover test filters where supported, record passed/failed/skipped counts and explain unexecuted checks. Do not claim CI, runtime, browser, database or deployed behavior from a build or source review alone.
 
-Review the final diff for correctness, authorization boundaries, business invariants, money/rounding, concurrency, workflow state, serialization, error handling and compatibility as applicable. Obtain an independent review where required. Map every actionable review comment to a change, evidence-backed disposition or explicitly open question. An agent cannot supply formal owner/security acceptance on someone else's behalf.
+Review the final diff for correctness, authorization boundaries, business invariants, numeric units and rounding, concurrency, workflow state, serialization, error handling and compatibility. Skip any item the change cannot affect. Obtain an independent review where required. Map every actionable review comment to a change, evidence-backed disposition or explicitly open question. An agent cannot supply formal owner/security acceptance on someone else's behalf.
 
 Update the private task context with current facts and evidence references. Produce concise standalone deliverables. Avoid chat history, changelog narration, repeated disclaimers and tautological labels. State important limitations once and retain finding-specific uncertainty. Never include credentials, tokens, real PII, private paths or client-specific material in public outputs.
 
@@ -34,4 +34,4 @@ Final handoff: concrete result; files/PR if any; checks and scope; remaining iss
 
 ---
 
-For security work, append [the assessment prompt](security-assessment.md). For report preparation, append [the report prompt](report-finalization.md).
+For security work, append `prompts/security-assessment.md`. For report preparation, append `prompts/report-finalization.md`. Both are installed with `bootstrap.py --profile security`; the default core profile omits them.
